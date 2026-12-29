@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; img-src 'self' data:">
+<title>TrenchOrder · Stratigraphy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<header><div class="wrap bar">
+ <strong><svg aria-hidden="true" width="38" height="34" viewBox="0 0 38 34" fill="currentColor"><path d="M0 1h38v6L20 12 0 7zm0 9 20 5 18-5v7L19 23 0 17zm0 10 19 6 19-6v6l-19 7L0 26z"/></svg> TrenchOrder</strong>
+ <button id="help" data-t="Field guide|使用说明"></button>
+ <button id="lang">简体中文</button>
+</div></header>
+<main class="wrap">
+ <div class="bar title"><div><small id="kind"></small><h1 data-t="Stratigraphy audit|地层关系复核"></h1></div>
+ <button id="reset" disabled data-t="Load example|载入示例"></button>
+ <button id="edit" class="primary" data-t="Edit records|编辑记录"></button></div>
+ <p id="error" role="alert"></p>
+ <div id="audit" hidden>
+  <div id="summary" aria-live="polite"></div>
+  <div class="spread">
+   <section><small data-t="01 / Earlier → later|01 / 较早 → 较晚"></small>
+    <h2 data-t="Order matrix|先后关系矩阵"></h2>
+    <p data-t="Pick a cell to place its row before its column. Use arrow keys to explore.|选择格子，查看行单元早于列单元的情况。支持方向键。"></p>
+    <div id="matrix"></div>
+    <div id="legend"></div><a id="jump" href="#details"></a>
+   </section>
+   <section id="details" tabindex="-1"><small data-t="02 / Compare both directions|02 / 比较两个方向"></small>
+    <h2 id="focus"></h2>
+    <p data-t="Counts refer to all best orders. They are not probabilities. Unrelated contexts can swap places.|计数基于全部最优排序，不代表概率。无关联的单元可互换顺序。"></p>
+    <div id="cards" aria-live="polite"></div>
+   </section>
+  </div>
+  <section class="records">
+    <small data-t="03 / Original records|03 / 原始记录"></small><h2 data-t="Review the evidence|逐条检查记录"></h2>
+    <p id="loop"></p>
+    <p data-t="Select a record to compare orders. A weight is the cost of contradicting the record. Fixed records must hold.|选择记录以比较排序。权重是违反记录时付出的代价。固定记录必须满足。"></p>
+    <div id="rows"></div>
+  </section>
+  <div class="bar export"><b data-t="Save a copy|保存副本"></b>
+  <button id="input" data-t="Input JSON|输入 JSON"></button><button id="report" data-t="Audit JSON|报告 JSON"></button><button id="csv" data-t="All pairs CSV|全部关系 CSV"></button></div>
+ </div>
+</main>
+<footer class="wrap"><span data-t="Computed in this browser. Reloading restores the synthetic example.|在浏览器内实时计算，刷新后恢复合成示例。"></span> · <a href="./LICENSE">MIT</a></footer>
+<dialog id="editor" aria-labelledby="ed">
+ <h2 id="ed" data-t="Edit records|编辑记录"></h2>
+ <label for="ids" data-t="2–18 context IDs, separated by commas|2–18 个单元编号，逗号分隔"></label>
+ <p data-t="Use up to 12 letters (A–Z, a–z), digits, dashes or underscores. Start with a letter or digit.|最多 12 个英文字母、数字、短横线或下划线，以字母或数字开头。"></p>
+ <input id="ids" maxlength="500" spellcheck="false">
+ <label for="lines" data-t="Earlier, later, weight · up to 120 lines|较早单元, 较晚单元, 权重 · 最多 120 行"></label>
+ <p data-t="Wall,Floor,3 means Wall predates Floor. Use 1–999 or ! for fixed. One line per direction. Zero lines allowed.|Wall,Floor,3 表示墙早于地面。用 1–999 或 ! 表示权重或固定关系。各方向限一行，可留空。"></p>
+ <textarea id="lines" rows="9" maxlength="12000" spellcheck="false"></textarea>
+ <p role="alert" id="invalid"></p>
+ <div class="bar"><button class="close" data-t="Cancel|取消"></button><button class="primary" id="apply" data-t="Run audit|计算"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="gd">
+ <h2 id="gd" data-t="Field guide|使用说明"></h2>
+ <p data-t="Start with a small disputed group. Record earlier → later only where warranted. Contact alone does not establish a date. Omit unknown relationships.|从有争议的一小组单元开始。只录入有依据的先后关系。物理接触本身无法断代。未知关系留空。"></p>
+ <p data-t="Every order places every context once. The lowest sum of contradicted weights wins. Weights are your assumptions. Repeated accounts may share evidence.|每个排序包含所有单元各一次。违反记录的权重之和越小越好。权重由你设定，不同记录可能来自同一证据。"></p>
+ <p data-t="In the courtyard example, compare Wall and Floor. Then select Silt → Fill and try raising its weight from 2 to 6 in the editor. Both directions now tie.|在庭院示例中先比较墙与地面。再选 Silt → Fill，将其权重从 2 改为 6，两个方向的最低代价将相同。"></p>
+ <p data-t="Check original notes before changing a record. An example order shows one possibility. Equal costs do not establish simultaneity. Download your input before loading another case.|更改记录前请核对原始笔记。示例排序仅是一种可能。代价相同不意味着同时发生。载入其他案例前请下载输入。"></p>
+ <button class="close" data-t="Close|关闭"></button>
+</dialog>
+<script type="module" src="./app.mjs"></script>
+</html>
