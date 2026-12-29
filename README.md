@@ -1,6 +1,6 @@
 # TrenchOrder
 
-[简体中文](#简体中文)
+[Open TrenchOrder](https://loaff123.github.io/trenchorder/) · [简体中文](#简体中文)
 
 Seven orders fit the courtyard records equally well. Three put the wall before the floor and four put the floor first. Choosing just one order would hide that disagreement.
 
