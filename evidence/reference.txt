@@ -1,0 +1,1 @@
+PASS seed 20261229, 610 jobs, 104 mandatory cycles, 293 tied optima, 6492 orientations, 665 impossible, 6333 witnesses, 12 corruptions caught

@@ -1,0 +1,20 @@
+{
+  "ids": ["Base","Wall","Floor","Pit","Fill","Drain","Silt","Seal"],
+  "claims": [
+    ["Base","Wall",0],
+    ["Base","Floor",0],
+    ["Base","Pit",0],
+    ["Base","Drain",0],
+    ["Wall","Floor",3],
+    ["Floor","Pit",3],
+    ["Pit","Wall",5],
+    ["Pit","Fill",0],
+    ["Floor","Drain",4],
+    ["Drain","Silt",0],
+    ["Silt","Fill",2],
+    ["Fill","Drain",6],
+    ["Silt","Seal",0],
+    ["Wall","Seal",0],
+    ["Floor","Seal",0]
+  ]
+}
